@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - MOD Ayudas Ergogénicas y Suplementación</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { 
+            color: var(--texto-secundario); 
+            font-size: 0.9rem; 
+            line-height: 1.5; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { 
+            font-size: 1.1rem; 
+            color: var(--texto-secundario); 
+            margin-bottom: 30px; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 200px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo: Ayudas Ergogénicas y Suplementación</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Definición de ayudas ergogénicas, suplementos, evidencia científica, antioxidantes, creatina, cafeína y micronutrientes.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Riesgos de antioxidantes crónicos, problemas del bicarbonato, variabilidad de creatina, mitos de la cafeína y peligros de anabólicos.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Situaciones de uso de antioxidantes, bicarbonato en dopaje, creatina en deportes de equipo y efectos de esteroides.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Protocolos de antioxidantes, dosis de bicarbonato, carga de creatina, administración de hierro y probióticos.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            Object.values(audioFiles).forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: 'Ayudas Ergogénicas',
+                    title: 'Concepto y Propósito',
+                    instruction: 'Define qué son las ayudas ergogénicas y menciona tres objetivos físicos que buscan potenciar.',
+                    tutor: 'Estas sustancias buscan mejorar el desempeño y la vuelta al estado normal del cuerpo tras el esfuerzo.',
+                    explanation: 'Son sustancias que buscan potenciar alguna cualidad física como fuerza o velocidad, ayudando además a la recuperación del organismo.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['cualidad', 'fisic', 'recuperac', 'sustanc', 'buscan', 'potenciar', 'fuerz', 'velocidad', 'ayudand', 'organism'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'Suplementación Deportiva',
+                    title: 'Utilidad de las Comidas para Deportistas',
+                    instruction: 'Explica la función principal de los suplementos y comidas diseñadas para atletas.',
+                    tutor: 'No son solo pastillas, también incluyen geles, barras y bebidas específicas.',
+                    explanation: 'Deben suministrar un instrumento práctico que cubra requerimientos nutritivos para optimizar el entrenamiento diario o el rendimiento en la competición.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['optimiz', 'entrenamient', 'competicion', 'deb', 'suministrar', 'instrument', 'practic', 'cubr', 'requerimient', 'rendimient'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Seguridad en el Deporte',
+                    title: 'Sustancias de Alto Riesgo',
+                    instruction: 'Selecciona las sustancias que están prohibidas o presentan riesgo de contaminación.',
+                    items: [
+                        { text: 'Androstenodiona', correct: true },
+                        { text: 'Efedrina', correct: true },
+                        { text: 'Cafeína', correct: false },
+                        { text: 'Creatina', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Recuerda productos de la industria de suplementos que contienen sustancias farmacológicas.',
+                    explanation: 'Sustancias como la efedrina o androstenodiona están prohibidas por ser componentes farmacológicos que afectan la salud del deportista.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Radicales Libres',
+                    title: 'El Estrés Oxidativo',
+                    instruction: 'Describe qué genera el ejercicio de alto nivel en las células y cómo se denomina este fenómeno.',
+                    tutor: 'El trabajo en condiciones límite produce subproductos de oxígeno que pueden ser perjudiciales.',
+                    explanation: 'El ejercicio en condiciones límite genera estrés oxidativo, el cual puede producir daño celular y alterar la adaptación al esfuerzo.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['dañ', 'celular', 'esfuerz', 'ejercicio', 'condic', 'limit', 'gener', 'estres', 'oxidativ', 'producir'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'Fisiología Muscular',
+                    title: 'Formación de Fosfocreatina',
+                    instruction: 'Completar la frase sobre la combinación química de la creatina.<br><br>La creatina es un compuesto nitrogenado que se combina con ___ originando ___.',
+                    blanks: ['fosfato', 'fosfocreatina'],
+                    tutor: 'Esta unión ocurre de forma natural en el cuerpo para almacenar energía rápida.',
+                    explanation: 'Al combinarse la creatina con fosfato se genera fosfocreatina, esencial para la resíntesis de energía durante el ejercicio.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Ayuda Farmacológica',
+                    title: 'Acciones de la Cafeína',
+                    instruction: 'Enumera tres acciones que realiza la cafeína en los tejidos del cuerpo para mejorar el desempeño.',
+                    tutor: 'Sus efectos van desde la movilización de grasas hasta cambios en el sistema nervioso central.',
+                    explanation: 'La cafeína altera la contractilidad muscular y modifica la percepción de la fatiga a través del sistema nervioso central.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['contractil', 'muscular', 'fatig', 'cafein', 'alter', 'modific', 'percepc', 'traves', 'sistem', 'nervios'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Salud Ósea',
+                    title: 'Grupos con Requerimientos de Calcio',
+                    instruction: 'Identifica los grupos de población que presentan necesidades aumentadas de calcio.',
+                    items: [
+                        { text: 'Adolescentes', correct: true },
+                        { text: 'Mujeres embarazadas', correct: true },
+                        { text: 'Lactancia', correct: true },
+                        { text: 'Hombres adultos', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Existen etapas del crecimiento y estados biológicos donde el hueso requiere mayor soporte.',
+                    explanation: 'Adolescentes y mujeres en periodos de lactancia o embarazo requieren asegurar aportes de calcio para su correcto estado óseo.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Bioquímica del Hierro',
+                    title: 'El Índice de Ferritina',
+                    instruction: 'Explica qué es la ferritina y por qué es el indicador más utilizado para evaluar el hierro.',
+                    tutor: 'Es capaz de detectar la deficiencia incluso antes de que aparezca la anemia.',
+                    explanation: 'La concentración de ferritina es un indicador sensible de los depósitos corporales del metal en el organismo.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['indicador', 'sensibl', 'deposit', 'concentrac', 'ferritin', 'es', 'un', 'corporal', 'metal', 'organism'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Suplementos Termogénicos',
+                    title: 'Los Quemadores de Grasa',
+                    instruction: 'Marca las afirmaciones correctas sobre los quemadores de grasa',
+                    items: [
+                        { text: 'Aumentan de forma aguda el metabolismo de las grasas.', color: 'green' },
+                        { text: 'Son productos totalmente inofensivos para la salud.', color: 'red' },
+                        { text: 'Trabajan sobre la capacidad del cuerpo de producir calor (termogénesis).', color: 'green' },
+                        { text: 'Se recomiendan para personas con problemas cardiovasculares.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Estos suplementos prometen bajar de peso rápido pero conllevan riesgos importantes.',
+                    explanation: 'Los quemadores aumentan el metabolismo de las grasas mediante un efecto termogénico, aunque pueden causar problemas de salud.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Flora Intestinal',
+                    title: 'Concepto de Probióticos',
+                    instruction: 'Define qué son los probióticos y menciona las dos especies principales utilizadas comercialmente.',
+                    tutor: 'Son microorganismos vivos que ayudan a mantener el equilibrio en la tripa.',
+                    explanation: 'Son bacterias que manipulan el balance ecológico de la flora intestinal, destacando las especies lactobacillus y bifidobacterium.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['balanc', 'ecologic', 'flor', 'son', 'bacteri', 'manipulan', 'intestinal', 'destacand', 'especi', 'probiotic'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: 'Adaptación Muscular',
+                    title: 'Riesgo de Antioxidantes Crónicos',
+                    instruction: 'Analiza por qué la suplementación crónica con antioxidantes a largo plazo puede ser contraproducente.',
+                    tutor: 'El cuerpo necesita un nivel óptimo de radicales libres para progresar con el entrenamiento.',
+                    explanation: 'El aporte crónico causa una afectación negativa en la adaptación muscular al ejercicio al interferir con procesos fisiológicos.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['afectac', 'negativ', 'adaptac', 'aport', 'cronic', 'caus', 'muscular', 'ejercicio', 'interferir', 'proces'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'Suplementos Búfer',
+                    title: 'Complicaciones del Bicarbonato',
+                    instruction: 'Explica los posibles efectos secundarios de administrar dosis de carga de bicarbonato sódico.',
+                    tutor: 'El citrato puede ser menos tendente a causar estos problemas.',
+                    explanation: 'El bicarbonato puede causar diarrea y trastornos intestinales, efectos que se minimizan ingiriendo abundante agua.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['diarre', 'intestinal', 'agu', 'bicarbonat', 'pued', 'causar', 'trastorn', 'efect', 'minimizan', 'ingeriend'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Respuesta Individual',
+                    title: 'Variabilidad en la Creatina',
+                    instruction: 'Identifica los factores que explican por qué no todos los deportistas responden igual a la creatina.',
+                    items: [
+                        { text: '30 por ciento de la población no responde', correct: true },
+                        { text: 'Niveles iniciales de fosfocreatina', correct: true },
+                        { text: 'Número de transportadores', correct: true },
+                        { text: 'Edad del deportista', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Cuanto más elevados sean los depósitos naturales, menor será el incremento experimentado.',
+                    explanation: 'El número de transportadores y depósitos iniciales de fosfocreatina determinan si habrá cambios en el rendimiento deportivo.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Mitos Nutricionales',
+                    title: 'Cafeína e Hidratación',
+                    instruction: 'Critica la idea de que las bebidas con cafeína favorecen siempre la deshidratación del deportista.',
+                    tutor: 'Los efectos dependen de si la dosis es pequeña o moderada y si el usuario es habitual.',
+                    explanation: 'El efecto diurético es mínimo en usuarios habituales y no favorece la deshidratación ni afecta la hidratación general.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['diuretic', 'deshidratac', 'hidratac', 'efect', 'es', 'minim', 'usuari', 'habitual', 'favorec', 'afect'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'Toxicidad Mineral',
+                    title: 'Riesgos del Hierro',
+                    instruction: 'Completar la frase sobre el exceso de hierro en el organismo.<br><br>La ingesta excesiva de hierro puede dar lugar a ___ y causar molestias ___.',
+                    blanks: ['hemocromatosis', 'gastrointestinales'],
+                    tutor: 'Recuerda que no se debe suplementar sin control analítico médico.',
+                    explanation: 'El exceso de hierro provoca hemocromatosis y molestias gastrointestinales como estreñimiento, requiriendo siempre supervisión profesional.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Evaluación Ergogénica',
+                    title: 'Evidencia de la Carnitina',
+                    instruction: 'Analiza  la eficacia de la carnitina como ayuda para el rendimiento deportivo.',
+                    tutor: 'Considera si el consumo aumenta realmente el contenido muscular de esta sustancia.',
+                    explanation: 'No existe evidencia clase 1 de que la carnitina funcione como ayuda ergogénica efectiva en personas sanas.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['evidenci', 'clas', '1', 'ergogenica', 'no', 'exist', 'carnitin', 'funcion', 'efectiv', 'person'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Contraindicaciones Médicas',
+                    title: 'Riesgos de Probióticos',
+                    instruction: 'Señala en qué tipos de deportistas se debe extremar la precaución al usar probióticos.',
+                    items: [
+                        { text: 'Inmunodepresión grave', correct: true },
+                        { text: 'Intestino irritable', correct: true },
+                        { text: 'Enfermedad celíaca', correct: true },
+                        { text: 'Atletas de resistencia sanos', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Personas con antecedentes gastrointestinales pueden sufrir un aumento de la irritabilidad.',
+                    explanation: 'En deportistas con inmunodepresión o enfermedad celíaca existen riesgos de bacteriemias e irritabilidad del tracto gastrointestinal.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Riesgos Latentes',
+                    title: 'Efectos Secundarios de Quemadores',
+                    instruction: 'Describe tres problemas graves de salud asociados al consumo de suplementos termogénicos.',
+                    tutor: 'Estas sustancias afectan tanto al corazón como al metabolismo de la glucosa.',
+                    explanation: 'Pueden producir daño hepático, aumentar la frecuencia cardiaca y elevar la presión arterial peligrosamente.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['frecuenci', 'cardiac', 'hepatic', 'pueden', 'producir', 'dañ', 'aumentar', 'elevar', 'presion', 'arterial'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Ahorro de Glucógeno',
+                    title: 'Cafeína y Combustible',
+                    instruction: 'Marca las afirmaciones sobre el efecto de la cafeína en la utilización de grasas.',
+                    items: [
+                        { text: 'Mejora el rendimiento permitiendo un ahorro consistente de glucógeno.', color: 'red' },
+                        { text: 'El efecto de ahorro de glucógeno es de corta duración e inconsistente.', color: 'green' },
+                        { text: 'Todos los deportistas responden igual a este mecanismo de ahorro.', color: 'red' },
+                        { text: 'No justifica por sí solo el aumento de la capacidad en pruebas largas.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Los estudios actuales cuestionan este beneficio tradicionalmente asumido.',
+                    explanation: 'El efecto de ahorro de glucógeno por cafeína es inconsistente y de corta duración según los estudios.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Metabolismo Proteico',
+                    title: 'El Suplemento HMB',
+                    instruction: 'Argumenta por qué el HMB podría no ser útil para deportistas ya entrenados.',
+                    tutor: 'Los beneficios suelen verse solo en sujetos sedentarios que inician el entrenamiento.',
+                    explanation: 'El HMB tiene un efecto menor sobre la fuerza y la composición corporal en deportistas de nivel.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['efect', 'menor', 'composic', 'hmb', 'tien', 'un', 'sobr', 'fuerz', 'corporal', 'deportist'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: 'Situaciones de Uso',
+                    title: 'Antioxidantes en Aclimatación',
+                    instruction: '¿En qué momentos específicos del calendario deportivo sería eficaz una suplementación aguda con antioxidantes?',
+                    tutor: 'Busca fases donde el estrés oxidativo del ambiente se suma al del ejercicio.',
+                    explanation: 'Es eficaz al inicio de mesociclos intensos o en fases de aclimatación al calor y a la altura.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['aclimatac', 'calor', 'altur', 'es', 'eficaz', 'inici', 'mesocicl', 'intens', 'fas', 'suplementac'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Control de Dopaje',
+                    title: 'Bicarbonato y pH Urinario',
+                    instruction: 'Marca las afirmaciones sobre el uso de bicarbonato previo a un control de dopaje.',
+                    items: [
+                        { text: 'No produce ninguna alteración en los valores de la orina.', color: 'red' },
+                        { text: 'Modifica el pH de la orina en los controles de dopaje.', color: 'green' },
+                        { text: 'Se debe esperar de 8 a 12 horas para normalizar el pH exigido.', color: 'green' },
+                        { text: 'Se recomienda realizar una carga el día previo a la competición.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Los alcalinizantes afectan directamente los parámetros medidos en las muestras de orina.',
+                    explanation: 'El bicarbonato modifica el pH urinario, por lo que se debe esperar de 8 a 12 horas tras la ingesta.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Patrones de Trabajo',
+                    title: 'Creatina en Deportes Intermitentes',
+                    instruction: 'Justifica el uso de creatina en deportes como el fútbol o el baloncesto basándote en su mecanismo.',
+                    tutor: 'Estos deportes requieren repetir esfuerzos máximos con descansos breves.',
+                    explanation: 'Es útil en deportes con esfuerzos explosivos de corta duración y periodos de recuperación breves.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['explosiv', 'cort', 'recuperac', 'es', 'util', 'deport', 'esfuerz', 'durac', 'period', 'brev'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Fatiga Muscular',
+                    title: 'Protocolos de Cafeína en Resistencia',
+                    instruction: 'Un corredor nota fatiga hacia el final de un esfuerzo de 90 minutos. ¿Qué pautas de cafeína se recomiendan?',
+                    items: [
+                        { text: '1-3 mg por kg de peso', correct: true },
+                        { text: 'Administrar al final del esfuerzo', correct: true },
+                        { text: 'Ingesta durante el ejercicio', correct: true },
+                        { text: 'Dosis única de 500 mg', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Dosis pequeñas pueden ser beneficiosas si se administran de forma estratégica.',
+                    explanation: 'Dosis de 1-3 mg por kg antes o durante el esfuerzo disminuyen la fatiga muscular en ejercicios prolongados.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Tratamiento de Deficiencias',
+                    title: 'Manejo de la Ferropenia',
+                    instruction: 'Un deportista presenta valores bajos de ferritina. ¿Cómo debe ser el abordaje s?',
+                    tutor: 'El suplemento de hierro no es la única solución al problema.',
+                    explanation: 'Los suplementos de hierro deben formar parte de un programa que incluya cambios en los hábitos nutricionales y tratamiento médico.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['nutricional', 'habit', 'tratamient', 'suplement', 'hierr', 'deb', 'formar', 'part', 'program', 'medic'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Salud Inmune',
+                    title: 'Incorporación de Probióticos',
+                    instruction: 'Ante un deportista fatigado, evalúa el método correcto para introducir probióticos en su dieta.',
+                    items: [
+                        { text: 'Deben introducirse gradualmente en la dieta.', color: 'green' },
+                        { text: 'Se alcanza el nivel recomendado en un periodo de 2 a 3 semanas.', color: 'green' },
+                        { text: 'La dosis máxima debe tomarse desde el primer día de uso.', color: 'red' },
+                        { text: 'Los suplementos en comprimidos secos duran solo 4 semanas.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'El sistema digestivo necesita tiempo para adaptarse a la nueva carga bacteriana.',
+                    explanation: 'Los probióticos se introducen gradualmente durante 2 a 3 semanas para asegurar su eficacia y tolerancia.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Exigencias del Entrenamiento',
+                    title: 'Glutamina y Catabolismo',
+                    instruction: '¿En qué momentos de la temporada es más relevante el uso de suplementos de glutamina?',
+                    tutor: 'Considera periodos con gran destrucción muscular o inicios de ciclo.',
+                    explanation: 'Se recomienda en entrenamientos con altas exigencias catabólicas o en los primeros momentos de la temporada deportiva.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['exigenci', 'catabolic', 'temporad', 'se', 'recomiend', 'entrenamient', 'alt', 'primer', 'moment', 'deportiv'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Efectos Adversos',
+                    title: 'Esteroides en Hombres',
+                    instruction: 'Identifica los efectos secundarios específicos que sufren los hombres por el uso de agentes anabolizantes.',
+                    items: [
+                        { text: 'Ginecomastia', correct: true },
+                        { text: 'Calvicie', correct: true },
+                        { text: 'Impotencia', correct: true },
+                        { text: 'Voz más grave', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Algunos efectos son compartidos, pero otros afectan directamente al sistema reproductor masculino.',
+                    explanation: 'El uso de esteroides provoca ginecomastia, calvicie e impotencia, además de reducir la producción de esperma.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Agentes Enmascarantes',
+                    title: 'Uso Terapéutico de Diuréticos',
+                    instruction: 'Menciona para qué enfermedades están indicados originalmente los diuréticos antes de ser usados en el deporte.',
+                    tutor: 'Se utilizan para manejar el exceso de líquidos en pacientes con fallas en órganos vitales.',
+                    explanation: 'Su uso terapéutico principal es el tratamiento de hipertensión, cardiopatías congestivas y enfermedades hepáticas.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['hipertens', 'cardiopati', 'hepatic', 'us', 'terapeutico', 'principal', 'es', 'tratamient', 'congestiv', 'enfermedad'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Estimulantes del SNC',
+                    title: 'Riesgos de Sustancias Narcóticas',
+                    instruction: 'Evalúa los riesgos del uso de narcóticos para el tratamiento del dolor en deportistas.',
+                    items: [
+                        { text: 'Existe un alto riesgo de dependencia y adicción.', color: 'green' },
+                        { text: 'Pueden provocar depresión respiratoria y muerte.', color: 'green' },
+                        { text: 'Aumentan significativamente el ritmo cardiaco.', color: 'red' },
+                        { text: 'Mejoran la capacidad de concentración en la competencia.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Estas sustancias actúan sobre la percepción del dolor pero comprometen funciones vitales.',
+                    explanation: 'Los narcóticos conllevan riesgo de adicción, náuseas, depresión respiratoria e incluso la muerte.'
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: 'Protocolo Estándar',
+                    title: 'Dosis de Vitaminas Antioxidantes',
+                    instruction: 'Selecciona las dosis recomendadas en el protocolo más extendido de suplementación antioxidante.',
+                    items: [
+                        { text: 'Vitamina C 500 mg', correct: true },
+                        { text: 'Vitamina E 500 UI', correct: true },
+                        { text: 'Vitamina A 1000 UI', correct: false },
+                        { text: 'Coenzima Q10', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Descarta la administración de coenzima Q10 por su nula absorción oral.',
+                    explanation: 'El protocolo estándar consiste en una dosis diaria de 500 mg de vitamina C y 500 UI de vitamina E.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Capacidad Búfer',
+                    title: 'Carga Aguda de Bicarbonato',
+                    instruction: 'Describe la dosis y el tiempo de administración recomendado para la carga aguda de bicarbonato sódico.',
+                    tutor: 'La ingesta debe realizarse un tiempo antes de iniciar el esfuerzo físico.',
+                    explanation: 'Consiste en suministrar 0,3grs por kilogramo de peso por vía oral entre 60 y 90 minutos antes del esfuerzo.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['0,3', 'kilogram', 'oral', 'consist', 'suministrar', 'pes', 'vi', 'entr', '60', 'minut'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'Producción del Cuerpo',
+                    title: 'Origen de la Creatina',
+                    instruction: 'Completar los órganos responsables de la producción interna de creatina.<br><br>El 50 por ciento de la creatina proviene de la síntesis endógena en el ___, el páncreas y los ___.',
+                    blanks: ['hígado', 'riñones'],
+                    tutor: 'El resto de la creatina debe ser aportado a través de carnes y pescados en la dieta.',
+                    explanation: 'La creatina se sintetiza en el hígado, páncreas y riñones a partir de arginina, glicina y metionina.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Marca Deportiva',
+                    title: 'Dosificación de Cafeína',
+                    instruction: 'Evalúa las dosis de cafeína para obtener mejoras significativas en el rendimiento.',
+                    items: [
+                        { text: 'El rango óptimo es entre 3 y 6 miligramos por kilo de peso.', color: 'green' },
+                        { text: 'Dosis superiores a 6 miligramos por kilo ofrecen mejores resultados.', color: 'red' },
+                        { text: 'Las dosis mayores pueden resultar perjudiciales para la marca.', color: 'green' },
+                        { text: 'La cafeína solo es eficaz si se administra por vía intravenosa.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Superar la dosis recomendada no garantiza más beneficios y aumenta los efectos indeseables.',
+                    explanation: 'Las mejoras en la marca se observan con dosis de 3 a 6 miligramos por kilo de peso corporal.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Mejora de Absorción',
+                    title: 'Administración de Hierro',
+                    instruction: 'Detalla las dos condiciones que favorecen una absorción superior de los suplementos de hierro.',
+                    tutor: 'Ingerirlo con el estómago vacío y acompañado de un nutriente cítrico ayuda al proceso.',
+                    explanation: 'La absorción es superior si se realiza en ayunas y se apoya con 500 mg de vitamina C.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['ayun', 'vitamin', 'superior', 'absorc', 'es', 'si', 'se', 'realiz', 'apoy', '500'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Suplemento de Glutamina',
+                    title: 'Técnica de Ingesta',
+                    instruction: 'Selecciona las pautas correctas para la administración de glutamina pura.',
+                    items: [
+                        { text: 'Dosis de 0,1-0,3 g por kg al día', correct: true },
+                        { text: 'Ingerir en ayunas', correct: true },
+                        { text: 'Ingerir pura', correct: true },
+                        { text: 'Mezclar con otros aminoácidos', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Se debe evitar el antagonismo competitivo con otras sustancias para su transporte.',
+                    explanation: 'Se recomienda ingerir glutamina pura y en ayunas para optimizar su transporte y evitar competencia con otros aminoácidos.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Uso de L-Carnitina',
+                    title: 'Protocolo de Administración',
+                    instruction: 'Menciona la dosis común y el momento de ingesta para obtener un potencial efecto en ejercicios aeróbicos.',
+                    tutor: 'Debe tomarse una hora antes de iniciar el trabajo de resistencia.',
+                    explanation: 'La dosis utilizada es de entre 750 y 1000 mgrs de L-carnitina tomados 60 minutos antes del esfuerzo aeróbico.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['750', '1000', '60', 'minut', 'aerobic', 'dos', 'utiliz', 'carnitin', 'tomad', 'esfuerz'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Freno al Catabolismo',
+                    title: 'Momentos de Ingesta de Glutamina',
+                    instruction: 'Marca los momentos recomendados para la ingesta de glutamina según el entrenamiento.',
+                    items: [
+                        { text: 'Más de una hora antes del entrenamiento.', color: 'green' },
+                        { text: 'Durante el desarrollo del ejercicio.', color: 'green' },
+                        { text: 'Inmediatamente después de terminar el entrenamiento.', color: 'green' },
+                        { text: 'Exclusivamente antes de dormir con una comida pesada.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'La distribución de la dosis busca frenar la destrucción de proteínas musculares.',
+                    explanation: 'Se ingiere antes, durante o después del ejercicio para frenar el catabolismo y contribuir al anabolismo muscular.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Conservación de Productos',
+                    title: 'Validez de los Probióticos',
+                    instruction: 'Indica el tiempo de validez y la temperatura de almacenamiento para productos lácteos con probióticos.',
+                    tutor: 'Estos microorganismos vivos son muy sensibles al paso del tiempo y al calor.',
+                    explanation: 'Tienen un periodo de validez de 3 a 6 semanas si se mantienen refrigerados a 4 grados centígrados.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['3-6', 'seman', '4', 'grad', 'validez', 'tienen', 'period', 'si', 'se', 'mantienen'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Vías de Administración',
+                    title: 'Peligros de la Vía Intravenosa',
+                    instruction: 'Identifica las consecuencias de administrar suplementos o productos por vía IV sin supervisión médica.',
+                    items: [
+                        { text: 'Daño al sistema nervioso', correct: true },
+                        { text: 'Efectos nocivos en el corazón', correct: true },
+                        { text: 'Muerte', correct: true },
+                        { text: 'Mejora inmediata de la visión', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Esta vía de utilización es determinante y conlleva riesgos extremos para la vida.',
+                    explanation: 'Los productos por vía IV pueden provocar daños graves en el sistema nervioso, el corazón e incluso la muerte.'
+                }
+            ]
+        };
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque de repaso.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                trafficAns = {};
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                let usedAnswers = [];
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value.trim());
+                    if (v.length > 0) {
+                        if (data.anyOrder) {
+                            const matchedIdx = data.blanks.findIndex((ans, idx) => {
+                                if (usedAnswers.includes(idx)) return false;
+                                const normAns = normalizar(ans.trim());
+                                return (normAns === v || (v.length > 1 && normAns.startsWith(v.slice(0, Math.max(2, Math.min(v.length, normAns.length))))));
+                            });
+                            if (matchedIdx !== -1) {
+                                hits++;
+                                usedAnswers.push(matchedIdx);
+                            }
+                        } else {
+                            const ans = normalizar(inp.dataset.ans.trim());
+                            if (ans === v || (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length)))))) {
+                                hits++;
+                            }
+                        }
+                    }
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisa tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>Sigamos adelante para aprender juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

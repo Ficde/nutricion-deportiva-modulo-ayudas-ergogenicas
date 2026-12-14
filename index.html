@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Espacio de Repaso - MOD Ayudas Ergogénicas y Suplementación</title>
+    <title>Espacio de Repaso - MOD AYUDA ERGOGÉNICAS Y SUPLEMENTACIONES</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -383,7 +383,7 @@
                 <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
                 <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
             </div>
-            <div class="module-tag">Módulo: Ayudas Ergogénicas y Suplementación</div>
+            <div class="module-tag">Módulo: AYUDA ERGOGÉNICAS Y SUPLEMENTACIONES</div>
         </header>
 
         <div id="selectionScreen">
@@ -399,25 +399,25 @@
                 <div class="block-card" onclick="startModule('sintesis')">
                     <div class="block-icon">🧠</div>
                     <div class="block-title">Síntesis</div>
-                    <div class="block-desc">Definición de ayudas ergogénicas, suplementos, evidencia científica, antioxidantes, creatina, cafeína y micronutrientes.</div>
+                    <div class="block-desc">concepto de ayuda ergogénica, creatina monohidratada y fosfocreatina, cafeína y estimulación central, bicarbonato y capacidad tampón, hierro y ferritina, probióticos y microbiota.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('analisis')">
                     <div class="block-icon">🔍</div>
                     <div class="block-title">Análisis Crítico</div>
-                    <div class="block-desc">Riesgos de antioxidantes crónicos, problemas del bicarbonato, variabilidad de creatina, mitos de la cafeína y peligros de anabólicos.</div>
+                    <div class="block-desc">falsas promesas de los quemadores de grasa, atenuación adaptativa por antioxidantes exógenos, molestias intestinales por bicarbonato, variabilidad individual en creatina, efectos secundarios de dopaje y esteroides.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('escenarios')">
                     <div class="block-icon">🎬</div>
                     <div class="block-title">Escenarios</div>
-                    <div class="block-desc">Situaciones de uso de antioxidantes, bicarbonato en dopaje, creatina en deportes de equipo y efectos de esteroides.</div>
+                    <div class="block-desc">cafeína en resistencia, carga de creatina en potencia, bicarbonato en interválicos, suplementación de hierro en ferropenia y probióticos pos-antibióticos.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('practica')">
                     <div class="block-icon">⚡</div>
                     <div class="block-title">Práctica</div>
-                    <div class="block-desc">Protocolos de antioxidantes, dosis de bicarbonato, carga de creatina, administración de hierro y probióticos.</div>
+                    <div class="block-desc">protocolo de carga de creatina rápida y lenta, procedimiento agudo y crónico de bicarbonato, técnica de administración de hierro con vitamina C, protocolo de probióticos, llenado de planilla y control antidopaje.</div>
                 </div>
             </div>
         </div>
@@ -522,131 +522,131 @@
             sintesis: [
                 {
                     type: 'text',
-                    badge: 'Ayudas Ergogénicas',
-                    title: 'Concepto y Propósito',
-                    instruction: 'Define qué son las ayudas ergogénicas y menciona tres objetivos físicos que buscan potenciar.',
-                    tutor: 'Estas sustancias buscan mejorar el desempeño y la vuelta al estado normal del cuerpo tras el esfuerzo.',
-                    explanation: 'Son sustancias que buscan potenciar alguna cualidad física como fuerza o velocidad, ayudando además a la recuperación del organismo.',
+                    badge: "Fundamentos ergogénicos",
+                    title: "Definición y alcance del término ergogénico",
+                    instruction: "Define el concepto de ayuda ergogénica como técnica o sustancia orientada a incrementar la capacidad de trabajo físico.",
+                    tutor: "Considera el origen etimológico griego ergón y el propósito de potenciar la energía o acelerar la recuperación.",
+                    explanation: "Emplear una <strong>ayuda</strong> de tipo <strong>ergogénica</strong> optimiza el <strong>trabajo</strong> muscular y la producción energética.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['cualidad', 'fisic', 'recuperac', 'sustanc', 'buscan', 'potenciar', 'fuerz', 'velocidad', 'ayudand', 'organism'];
+                        const roots = ["ayuda", "ergoge", "trabaj", "emplea", "tipo", "optimi", "muscul", "produc", "energe", "define"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'text',
-                    badge: 'Suplementación Deportiva',
-                    title: 'Utilidad de las Comidas para Deportistas',
-                    instruction: 'Explica la función principal de los suplementos y comidas diseñadas para atletas.',
-                    tutor: 'No son solo pastillas, también incluyen geles, barras y bebidas específicas.',
-                    explanation: 'Deben suministrar un instrumento práctico que cubra requerimientos nutritivos para optimizar el entrenamiento diario o el rendimiento en la competición.',
+                    badge: "Vías de resíntesis de ATP",
+                    title: "Mecanismo de acción de la creatina",
+                    instruction: "Clasifica el papel de la fosfocreatina en la regeneración de ATP durante esfuerzos anaeróbicos alácticos intensos.",
+                    tutor: "Analiza que el 95% de la creatina corporal reside en el músculo esquelético y que el 60% está fosforilada.",
+                    explanation: "La disponibilidad de <strong>creatina</strong> muscular permite formar <strong>fosfocreatina</strong> para la <strong>resíntesis</strong> rápida de ATP.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['optimiz', 'entrenamient', 'competicion', 'deb', 'suministrar', 'instrument', 'practic', 'cubr', 'requerimient', 'rendimient'];
+                        const roots = ["creati", "fosfoc", "resint", "dispon", "muscul", "permit", "formar", "rapida", "clasif", "papel"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'checklist',
-                    badge: 'Seguridad en el Deporte',
-                    title: 'Sustancias de Alto Riesgo',
-                    instruction: 'Selecciona las sustancias que están prohibidas o presentan riesgo de contaminación.',
+                    badge: "Estimulación del rendimiento",
+                    title: "Efectos fisiológicos de la cafeína",
+                    instruction: "Selecciona las tres acciones biológicas de la cafeína sobre los tejidos y el sistema nervioso central.",
                     items: [
-                        { text: 'Androstenodiona', correct: true },
-                        { text: 'Efedrina', correct: true },
-                        { text: 'Cafeína', correct: false },
-                        { text: 'Creatina', correct: false }
+                        { text: "Alteración del sistema nervioso central modificando la percepción del esfuerzo y fatiga", correct: true },
+                        { text: "Estimulación de la liberación y actividad metabólica de la adrenalina", correct: true },
+                        { text: "Movilización de grasas en el tejido adiposo y células musculares", correct: true },
+                        { text: "Eliminación inmediata de la acumulación de lactato tisular por hidrólisis directas", correct: false }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Recuerda productos de la industria de suplementos que contienen sustancias farmacológicas.',
-                    explanation: 'Sustancias como la efedrina o androstenodiona están prohibidas por ser componentes farmacológicos que afectan la salud del deportista.'
+                    tutor: "Agrupa la menor percepción de fatiga, el estímulo adrenérgico y la movilización de triglicéridos.",
+                    explanation: "Modular la <strong>fatiga</strong>, estimular la <strong>adrenalina</strong> y activar <strong>grasas</strong> mejora la resistencia en el esfuerzo."
                 },
                 {
                     type: 'text',
-                    badge: 'Radicales Libres',
-                    title: 'El Estrés Oxidativo',
-                    instruction: 'Describe qué genera el ejercicio de alto nivel en las células y cómo se denomina este fenómeno.',
-                    tutor: 'El trabajo en condiciones límite produce subproductos de oxígeno que pueden ser perjudiciales.',
-                    explanation: 'El ejercicio en condiciones límite genera estrés oxidativo, el cual puede producir daño celular y alterar la adaptación al esfuerzo.',
+                    badge: "Amortiguación extracelular",
+                    title: "Mecanismo del bicarbonato de sodio",
+                    instruction: "Detalla la función del bicarbonato como tampón extracelular ante el incremento de protones e iones hidrógeno.",
+                    tutor: "Observa cómo la neutralización del exceso de H+ atenúa la acidosis metabólica inducida por la glucólisis.",
+                    explanation: "La ingesta de <strong>bicarbonato</strong> actúa como <strong>tampón</strong> reduciendo la acumulación de <strong>protones</strong> en la sangre.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['dañ', 'celular', 'esfuerz', 'ejercicio', 'condic', 'limit', 'gener', 'estres', 'oxidativ', 'producir'];
+                        const roots = ["bicarb", "tampon", "proton", "ingest", "actua", "reduci", "acumul", "sangre", "detall", "funcio"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'blanks',
                     anyOrder: false,
-                    badge: 'Fisiología Muscular',
-                    title: 'Formación de Fosfocreatina',
-                    instruction: 'Completar la frase sobre la combinación química de la creatina.<br><br>La creatina es un compuesto nitrogenado que se combina con ___ originando ___.',
-                    blanks: ['fosfato', 'fosfocreatina'],
-                    tutor: 'Esta unión ocurre de forma natural en el cuerpo para almacenar energía rápida.',
-                    explanation: 'Al combinarse la creatina con fosfato se genera fosfocreatina, esencial para la resíntesis de energía durante el ejercicio.'
+                    badge: "Evaluación del hierro",
+                    title: "Indicadores de depósitos corporales",
+                    instruction: "Completar la frase<br><br>La concentración de ferritina sérica es el indicador más sensible para detectar la ___________ de hierro, permitiendo prevenir estados de ferropenia en el __________ y mantener el transporte de _______ a los tejidos.",
+                    blanks: ["deficiencia", "deportista", "oxígeno"],
+                    tutor: "Recuerda el parámetro bioquímico inicial de déficit mineral y la función respiratoria eritrocitaria.",
+                    explanation: "Diagnosticar la <strong>deficiencia</strong> de hierro en el <strong>deportista</strong> preserva el transporte de <strong>oxígeno</strong> celular."
                 },
                 {
                     type: 'text',
-                    badge: 'Ayuda Farmacológica',
-                    title: 'Acciones de la Cafeína',
-                    instruction: 'Enumera tres acciones que realiza la cafeína en los tejidos del cuerpo para mejorar el desempeño.',
-                    tutor: 'Sus efectos van desde la movilización de grasas hasta cambios en el sistema nervioso central.',
-                    explanation: 'La cafeína altera la contractilidad muscular y modifica la percepción de la fatiga a través del sistema nervioso central.',
+                    badge: "Microbiota y salud",
+                    title: "Definición y cepas probióticas",
+                    instruction: "Caracteriza el aporte de los microorganismos vivos como Lactobacillus acidophilus y Bifidobacterium en el intestino.",
+                    tutor: "Evalúa la fijación a los enterocitos y el antagonismo competitivo frente a gérmenes patógenos.",
+                    explanation: "Ingerir <strong>probióticos</strong> como <strong>lactobacilos</strong> modula la <strong>microbiota</strong> protegiendo la barrera entérica.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['contractil', 'muscular', 'fatig', 'cafein', 'alter', 'modific', 'percepc', 'traves', 'sistem', 'nervios'];
+                        const roots = ["probio", "lactob", "microb", "ingeri", "modula", "proteg", "barrer", "enteri", "caract", "aporte"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'checklist',
-                    badge: 'Salud Ósea',
-                    title: 'Grupos con Requerimientos de Calcio',
-                    instruction: 'Identifica los grupos de población que presentan necesidades aumentadas de calcio.',
+                    badge: "Minerales y metabolismo",
+                    title: "Micronutrientes esenciales bajo supervisión",
+                    instruction: "Identifica los tres minerales esenciales cuya suplementación corrige déficit confirmados en la analítica.",
                     items: [
-                        { text: 'Adolescentes', correct: true },
-                        { text: 'Mujeres embarazadas', correct: true },
-                        { text: 'Lactancia', correct: true },
-                        { text: 'Hombres adultos', correct: false }
+                        { text: "Hierro para el transporte hemoglobínico de oxígeno en sangre", correct: true },
+                        { text: "Calcio para la mineralización ósea y señalización contráctil", correct: true },
+                        { text: "Zinc para la función inmunitaria y síntesis proteica", correct: true },
+                        { text: "Mercurio pesado para acelerar la conducción eléctrica muscular", correct: false }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Existen etapas del crecimiento y estados biológicos donde el hueso requiere mayor soporte.',
-                    explanation: 'Adolescentes y mujeres en periodos de lactancia o embarazo requieren asegurar aportes de calcio para su correcto estado óseo.'
+                    tutor: "Busca el hierro respiratorio, el calcio neuromuscular e inmuno-zinc.",
+                    explanation: "Suplementar <strong>hierro</strong>, aportar <strong>calcio</strong> y nivelar <strong>zinc</strong> restablece la homeostasis biológica."
                 },
                 {
                     type: 'text',
-                    badge: 'Bioquímica del Hierro',
-                    title: 'El Índice de Ferritina',
-                    instruction: 'Explica qué es la ferritina y por qué es el indicador más utilizado para evaluar el hierro.',
-                    tutor: 'Es capaz de detectar la deficiencia incluso antes de que aparezca la anemia.',
-                    explanation: 'La concentración de ferritina es un indicador sensible de los depósitos corporales del metal en el organismo.',
+                    badge: "Metabolismo lipídico",
+                    title: "Rol mitocondrial de la L-carnitina",
+                    instruction: "Expone la función endógena de la L-carnitina en el transporte de ácidos grasos hacia la matriz mitocondrial.",
+                    tutor: "Compara la síntesis hepática y renal a partir de lisina y metionina con la obtención dietaria en carnes.",
+                    explanation: "La <strong>L-carnitina</strong> transporta ácidos grasos a nivel <strong>mitocondrial</strong> para su posterior <strong>oxidación</strong> energética.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['indicador', 'sensibl', 'deposit', 'concentrac', 'ferritin', 'es', 'un', 'corporal', 'metal', 'organism'];
+                        const roots = ["carnit", "mitoco", "oxidac", "transp", "acidos", "grasos", "nivel", "poster", "energe", "expone"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'traffic',
-                    badge: 'Suplementos Termogénicos',
-                    title: 'Los Quemadores de Grasa',
-                    instruction: 'Marca las afirmaciones correctas sobre los quemadores de grasa',
+                    badge: "Aminoácidos y masa magra",
+                    title: "Metabolismo y funciones de la glutamina",
+                    instruction: "Marca afirmaciones correctas",
                     items: [
-                        { text: 'Aumentan de forma aguda el metabolismo de las grasas.', color: 'green' },
-                        { text: 'Son productos totalmente inofensivos para la salud.', color: 'red' },
-                        { text: 'Trabajan sobre la capacidad del cuerpo de producir calor (termogénesis).', color: 'green' },
-                        { text: 'Se recomiendan para personas con problemas cardiovasculares.', color: 'red' }
+                        { text: "La glutamina interviene en el metabolismo de proteínas musculares en entrenamientos intensos", color: "green" },
+                        { text: "La glutamina exógena sustituye la necesidad de ingerir proteínas completas en la dieta", color: "red" },
+                        { text: "La glutamina actúa como fuente de energía para las células del sistema inmunitario", color: "green" },
+                        { text: "Todos los estudios demuestran que la glutamina triplica automáticamente la masa muscular", color: "red" }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Estos suplementos prometen bajar de peso rápido pero conllevan riesgos importantes.',
-                    explanation: 'Los quemadores aumentan el metabolismo de las grasas mediante un efecto termogénico, aunque pueden causar problemas de salud.'
+                    tutor: "Repasa las funciones de la glutamina en tejido muscular e inmunitario sin caer en mitos.",
+                    explanation: "Reconocer la <strong>glutamina</strong> en las células <strong>inmunes</strong> aclara su aporte a la <strong>proteína</strong> muscular."
                 },
                 {
                     type: 'text',
-                    badge: 'Flora Intestinal',
-                    title: 'Concepto de Probióticos',
-                    instruction: 'Define qué son los probióticos y menciona las dos especies principales utilizadas comercialmente.',
-                    tutor: 'Son microorganismos vivos que ayudan a mantener el equilibrio en la tripa.',
-                    explanation: 'Son bacterias que manipulan el balance ecológico de la flora intestinal, destacando las especies lactobacillus y bifidobacterium.',
+                    badge: "Precursores de leucina",
+                    title: "Papel biológico del HMB",
+                    instruction: "Sintetiza el papel del beta-hidroxi beta-metilbutirato en la reducción del catabolismo proteico en principiantes.",
+                    tutor: "Aborda la relación entre este metabolito de la leucina y la integridad estructural celular.",
+                    explanation: "El suplemento <strong>HMB</strong> disminuye el <strong>catabolismo</strong> proteico protegiendo la <strong>membrana</strong> del miocito.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['balanc', 'ecologic', 'flor', 'son', 'bacteri', 'manipulan', 'intestinal', 'destacand', 'especi', 'probiotic'];
+                        const roots = ["catabo", "membra", "suplem", "dismin", "protei", "proteg", "miocit", "sintet", "papel", "beta"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 }
@@ -654,131 +654,132 @@
             analisis: [
                 {
                     type: 'text',
-                    badge: 'Adaptación Muscular',
-                    title: 'Riesgo de Antioxidantes Crónicos',
-                    instruction: 'Analiza por qué la suplementación crónica con antioxidantes a largo plazo puede ser contraproducente.',
-                    tutor: 'El cuerpo necesita un nivel óptimo de radicales libres para progresar con el entrenamiento.',
-                    explanation: 'El aporte crónico causa una afectación negativa en la adaptación muscular al ejercicio al interferir con procesos fisiológicos.',
+                    badge: "Riesgos de termogénicos",
+                    title: "Peligros de los quemadores de grasa",
+                    instruction: "Examina los efectos adversos graves de los productos comercializados para la pérdida rápida de grasa.",
+                    tutor: "Reflexiona sobre el aumento de frecuencia cardíaca, taquicardia, ansiedad y daño hepático que provocan.",
+                    explanation: "Prescribir <strong>quemadores</strong> de grasa genera <strong>hipertensión</strong> y riesgo de <strong>hepatotoxicidad</strong> sin sustento.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['afectac', 'negativ', 'adaptac', 'aport', 'cronic', 'caus', 'muscular', 'ejercicio', 'interferir', 'proces'];
+                        const roots = ["quemad", "hipert", "hepato", "prescr", "grasa", "genera", "riesgo", "susten", "examin", "efecto"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'text',
-                    badge: 'Suplementos Búfer',
-                    title: 'Complicaciones del Bicarbonato',
-                    instruction: 'Explica los posibles efectos secundarios de administrar dosis de carga de bicarbonato sódico.',
-                    tutor: 'El citrato puede ser menos tendente a causar estos problemas.',
-                    explanation: 'El bicarbonato puede causar diarrea y trastornos intestinales, efectos que se minimizan ingiriendo abundante agua.',
+                    badge: "Interferencia antioxidante",
+                    title: "Bloqueo de adaptaciones por megadosis de vitaminas C y E",
+                    instruction: "Evalúa los perjuicios de consumir altas dosis crónicas de antioxidantes sobre las especies reactivas de oxígeno.",
+                    tutor: "Analiza por qué anular totalmente los RLO fisiológicos frena las señales celulares de aclimatación al esfuerzo.",
+                    explanation: "Administrar <strong>megadosis</strong> de antioxidantes suprime <strong>radicales</strong> libres anulando las <strong>adaptaciones</strong> musculares.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['diarre', 'intestinal', 'agu', 'bicarbonat', 'pued', 'causar', 'trastorn', 'efect', 'minimizan', 'ingeriend'];
+                        const roots = ["megado", "radica", "adapta", "admini", "antiox", "suprim", "libres", "anulan", "muscul", "evalua"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'checklist',
-                    badge: 'Respuesta Individual',
-                    title: 'Variabilidad en la Creatina',
-                    instruction: 'Identifica los factores que explican por qué no todos los deportistas responden igual a la creatina.',
+                    badge: "Tolerancia gastrointestinal",
+                    title: "Efectos adversos del bicarbonato de sodio",
+                    instruction: "Distingue las tres complicaciones digestivas y metodológicas de las cargas agudas de bicarbonato.",
                     items: [
-                        { text: '30 por ciento de la población no responde', correct: true },
-                        { text: 'Niveles iniciales de fosfocreatina', correct: true },
-                        { text: 'Número de transportadores', correct: true },
-                        { text: 'Edad del deportista', correct: false }
+                        { text: "Aparición de diarrea severa por hiperosmolaridad e hipersensibilidad intestinal", correct: true },
+                        { text: "Malestar estomacal si se consume con poca cantidad de agua de dilución", correct: true },
+                        { text: "Necesidad de evitar tomas agudas el día previo a la competición oficial", correct: true },
+                        { text: "Incremento ilimitado de la fuerza máxima sin ningún efecto colateral", correct: false }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Cuanto más elevados sean los depósitos naturales, menor será el incremento experimentado.',
-                    explanation: 'El número de transportadores y depósitos iniciales de fosfocreatina determinan si habrá cambios en el rendimiento deportivo.'
+                    tutor: "Busca la diarrea por carga, la mala dilución hídrica y la precaución precompetitiva.",
+                    explanation: "Prevenir la <strong>diarrea</strong>, asegurar abundante <strong>agua</strong> y cuidar la carga <strong>precompetitiva</strong> evita abandonos."
                 },
                 {
                     type: 'text',
-                    badge: 'Mitos Nutricionales',
-                    title: 'Cafeína e Hidratación',
-                    instruction: 'Critica la idea de que las bebidas con cafeína favorecen siempre la deshidratación del deportista.',
-                    tutor: 'Los efectos dependen de si la dosis es pequeña o moderada y si el usuario es habitual.',
-                    explanation: 'El efecto diurético es mínimo en usuarios habituales y no favorece la deshidratación ni afecta la hidratación general.',
+                    badge: "Respuestas heterogéneas",
+                    title: "Variabilidad individual en la carga de creatina",
+                    instruction: "Cuestiona la falta de respuesta en casi el 30% de la población por tener depósitos iniciales saturados.",
+                    tutor: "Considera que los sujetos menos entrenados o vegetarianos experimentan mayor incremento que los atletas con depósitos altos.",
+                    explanation: "Identificar no <strong>respondedores</strong> según sus <strong>depósitos</strong> previos evita insistir con la <strong>saturación</strong>.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['diuretic', 'deshidratac', 'hidratac', 'efect', 'es', 'minim', 'usuari', 'habitual', 'favorec', 'afect'];
+                        const roots = ["respon", "deposi", "satura", "identi", "segun", "previo", "evita", "insist", "cuesti", "falta"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'blanks',
                     anyOrder: false,
-                    badge: 'Toxicidad Mineral',
-                    title: 'Riesgos del Hierro',
-                    instruction: 'Completar la frase sobre el exceso de hierro en el organismo.<br><br>La ingesta excesiva de hierro puede dar lugar a ___ y causar molestias ___.',
-                    blanks: ['hemocromatosis', 'gastrointestinales'],
-                    tutor: 'Recuerda que no se debe suplementar sin control analítico médico.',
-                    explanation: 'El exceso de hierro provoca hemocromatosis y molestias gastrointestinales como estreñimiento, requiriendo siempre supervisión profesional.'
+                    badge: "Peligros hormonales",
+                    title: "Efectos adversos de esteroides anabólicos",
+                    instruction: "Completar la frase<br><br>El uso indebido de esteroides anabólicos androgénicos provoca ginecomastia e impotencia en varones, virilización en _______ y riesgo de daño ________ severo en ambos sexos.",
+                    blanks: ["mujeres", "hepático"],
+                    tutor: "Recuerda las alteraciones específicas en el sexo femenino y la toxicidad en el hígado.",
+                    explanation: "Evitar esteroides protege a las <strong>mujeres</strong> de la virilización y previene el daño <strong>hepático</strong> y <strong>sistémico</strong> grave."
                 },
                 {
                     type: 'text',
-                    badge: 'Evaluación Ergogénica',
-                    title: 'Evidencia de la Carnitina',
-                    instruction: 'Analiza  la eficacia de la carnitina como ayuda para el rendimiento deportivo.',
-                    tutor: 'Considera si el consumo aumenta realmente el contenido muscular de esta sustancia.',
-                    explanation: 'No existe evidencia clase 1 de que la carnitina funcione como ayuda ergogénica efectiva en personas sanas.',
+                    badge: "Riesgos hematológicos y endocrinos",
+                    title: "Efectos secundarios de EPO y hormona de crecimiento",
+                    instruction: "Señala las severas complicaciones cardiovasculares y tumorales derivadas del abuso de EPO y HGH.",
+                    tutor: "Contempla la hiperviscosidad sanguínea que induce infartos y el crecimiento desproporcionado de partes sacras.",
+                    explanation: "La <strong>eritropoyetina</strong> incrementa el riesgo de <strong>trombosis</strong> mientras la HGH desencadena <strong>acromegalia</strong>.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['evidenci', 'clas', '1', 'ergogenica', 'no', 'exist', 'carnitin', 'funcion', 'efectiv', 'person'];
+                        const roots = ["eritro", "trombo", "acrome", "increm", "riesgo", "mientr", "desenc", "senala", "severa", "compli"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'checklist',
-                    badge: 'Contraindicaciones Médicas',
-                    title: 'Riesgos de Probióticos',
-                    instruction: 'Señala en qué tipos de deportistas se debe extremar la precaución al usar probióticos.',
+                    badge: "Alteraciones hídricas e iónicas",
+                    title: "Complicaciones por uso de diuréticos",
+                    instruction: "Reconoce los tres peligros vitales asociados al uso de diuréticos como agentes enmascarantes o para dar el peso.",
                     items: [
-                        { text: 'Inmunodepresión grave', correct: true },
-                        { text: 'Intestino irritable', correct: true },
-                        { text: 'Enfermedad celíaca', correct: true },
-                        { text: 'Atletas de resistencia sanos', correct: false }
+                        { text: "Deshidratación aguda con caída severa de la tensión arterial sistémica", correct: true },
+                        { text: "Calambres musculares y arritmias cardíacas letales por pérdida de potasio", correct: true },
+                        { text: "Pérdida de coordinación motora", correct: true },
+                        { text: "mareos y desmayos repentinos", correct: true },
+                        { text: "Aumento de la capacidad contráctil por ahorro de glucógeno muscular", correct: false }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Personas con antecedentes gastrointestinales pueden sufrir un aumento de la irritabilidad.',
-                    explanation: 'En deportistas con inmunodepresión o enfermedad celíaca existen riesgos de bacteriemias e irritabilidad del tracto gastrointestinal.'
+                    tutor: "Identifica la deshidratación hipotensiva, la arritmia por hipopotasemia y la ataxia.",
+                    explanation: "Evitar diuréticos previene la <strong>deshidratación</strong>, el déficit de <strong>potasio</strong> y las <strong>arritmias</strong>."
                 },
                 {
                     type: 'text',
-                    badge: 'Riesgos Latentes',
-                    title: 'Efectos Secundarios de Quemadores',
-                    instruction: 'Describe tres problemas graves de salud asociados al consumo de suplementos termogénicos.',
-                    tutor: 'Estas sustancias afectan tanto al corazón como al metabolismo de la glucosa.',
-                    explanation: 'Pueden producir daño hepático, aumentar la frecuencia cardiaca y elevar la presión arterial peligrosamente.',
+                    badge: "Contaminación de suplementos",
+                    title: "Presencia indeseada de sustancias prohibidas",
+                    instruction: "Analiza el riesgo de dopaje involuntario por consumo de productos comerciales con prohormonas o efedrina.",
+                    tutor: "Aborda cómo la androstenodiona o DHEA no declaradas en la etiqueta dan positivo en controles.",
+                    explanation: "La <strong>contaminación</strong> oculta con <strong>prohormonas</strong> expone al atleta a una <strong>sanción</strong> por dopaje.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['frecuenci', 'cardiac', 'hepatic', 'pueden', 'producir', 'dañ', 'aumentar', 'elevar', 'presion', 'arterial'];
+                        const roots = ["contam", "prohor", "sancio", "oculta", "expone", "atleta", "dopaje", "analiz", "riesgo", "involu"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'traffic',
-                    badge: 'Ahorro de Glucógeno',
-                    title: 'Cafeína y Combustible',
-                    instruction: 'Marca las afirmaciones sobre el efecto de la cafeína en la utilización de grasas.',
+                    badge: "Mitos de la L-carnitina",
+                    title: "Evidencia sobre la utilización de grasas",
+                    instruction: "Marca afirmaciones correctas",
                     items: [
-                        { text: 'Mejora el rendimiento permitiendo un ahorro consistente de glucógeno.', color: 'red' },
-                        { text: 'El efecto de ahorro de glucógeno es de corta duración e inconsistente.', color: 'green' },
-                        { text: 'Todos los deportistas responden igual a este mecanismo de ahorro.', color: 'red' },
-                        { text: 'No justifica por sí solo el aumento de la capacidad en pruebas largas.', color: 'green' }
+                        { text: "La suplementación con L-carnitina en sanos no aumenta el contenido muscular de carnitina", color: "green" },
+                        { text: "Tomar L-carnitina oral multiplica por tres la quema de grasa en reposo de forma comprobada", color: "red" },
+                        { text: "No existe evidencia científica clase 1 que respalde a la L-carnitina como ayuda ergogénica", color: "green" },
+                        { text: "La forma DL-carnitina es completamente inocua y recomendada comercialmente", color: "red" }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Los estudios actuales cuestionan este beneficio tradicionalmente asumido.',
-                    explanation: 'El efecto de ahorro de glucógeno por cafeína es inconsistente y de corta duración según los estudios.'
+                    tutor: "Repasa los hallazgos sobre L-carnitina en suero vs. músculo y la toxicidad de la forma DL.",
+                    explanation: "Confirmar que la <strong>L-carnitina</strong> no eleva la <strong>carnitina</strong> muscular desmiente su rol <strong>ergogénico</strong>."
                 },
                 {
                     type: 'text',
-                    badge: 'Metabolismo Proteico',
-                    title: 'El Suplemento HMB',
-                    instruction: 'Argumenta por qué el HMB podría no ser útil para deportistas ya entrenados.',
-                    tutor: 'Los beneficios suelen verse solo en sujetos sedentarios que inician el entrenamiento.',
-                    explanation: 'El HMB tiene un efecto menor sobre la fuerza y la composición corporal en deportistas de nivel.',
+                    badge: "Ineficiencia en entrenados",
+                    title: "Falta de evidencia del HMB en atletas avanzados",
+                    instruction: "Juzga las limitaciones de extender los hallazgos del HMB en sedentarios hacia deportistas altamente entrenados.",
+                    tutor: "Reflexiona sobre cómo los atletas con años de adaptación no muestran cambios significativos en masa o fuerza.",
+                    explanation: "Prescribir HMB a <strong>entrenados</strong> muestra una <strong>atenuación</strong> de beneficios con impacto <strong>marginal</strong>.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['efect', 'menor', 'composic', 'hmb', 'tien', 'un', 'sobr', 'fuerz', 'corporal', 'deportist'];
+                        const roots = ["entren", "atenua", "margin", "prescr", "muestr", "benefi", "impact", "juzga", "limita", "extend"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 }
@@ -786,277 +787,279 @@
             escenarios: [
                 {
                     type: 'text',
-                    badge: 'Situaciones de Uso',
-                    title: 'Antioxidantes en Aclimatación',
-                    instruction: '¿En qué momentos específicos del calendario deportivo sería eficaz una suplementación aguda con antioxidantes?',
-                    tutor: 'Busca fases donde el estrés oxidativo del ambiente se suma al del ejercicio.',
-                    explanation: 'Es eficaz al inicio de mesociclos intensos o en fases de aclimatación al calor y a la altura.',
+                    badge: "Estrategia en resistencia",
+                    title: "Planificación de cafeína para carrera de 90 minutos",
+                    instruction: "Resuelve la dosificación de 3 a 6 mg/kg de cafeína administrada 60 minutos antes de una prueba aeróbica.",
+                    tutor: "Orienta la ingesta monodosis en el calentamiento para retrasar la percepción de fatiga muscular.",
+                    explanation: "Prescribir <strong>cafeína</strong> con una <strong>dosificación</strong> de 3-6 mg/kg optimiza la <strong>resistencia</strong> en carrera.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['aclimatac', 'calor', 'altur', 'es', 'eficaz', 'inici', 'mesocicl', 'intens', 'fas', 'suplementac'];
+                        const roots = ["cafein", "dosifi", "resist", "prescr", "optimi", "carrer", "resuel", "admini", "minuto", "antes"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'traffic',
-                    badge: 'Control de Dopaje',
-                    title: 'Bicarbonato y pH Urinario',
-                    instruction: 'Marca las afirmaciones sobre el uso de bicarbonato previo a un control de dopaje.',
+                    badge: "Aplicación en fuerza",
+                    title: "Protocolo de creatina para deportista de sprints",
+                    instruction: "Marca afirmaciones correctas",
                     items: [
-                        { text: 'No produce ninguna alteración en los valores de la orina.', color: 'red' },
-                        { text: 'Modifica el pH de la orina en los controles de dopaje.', color: 'green' },
-                        { text: 'Se debe esperar de 8 a 12 horas para normalizar el pH exigido.', color: 'green' },
-                        { text: 'Se recomienda realizar una carga el día previo a la competición.', color: 'red' }
+                        { text: "La carga rápida de creatina de 20 g/día en 5 días aumenta la fosfocreatina en deportes explosivos", color: "green" },
+                        { text: "La creatina está contraindicada en deportes con esfuerzos intermitentes de alta intensidad", color: "red" },
+                        { text: "Acompañar la toma con carbohidratos de bajo índice glucídico mejora la absorción muscular", color: "green" },
+                        { text: "La creatina produce un efecto inmediato a los 5 minutos de consumida la primera dosis", color: "red" }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Los alcalinizantes afectan directamente los parámetros medidos en las muestras de orina.',
-                    explanation: 'El bicarbonato modifica el pH urinario, por lo que se debe esperar de 8 a 12 horas tras la ingesta.'
+                    tutor: "Confirma el protocolo de carga aguda de 20 g/día repartido en 4 tomas de 5 g con carbohidratos.",
+                    explanation: "Aplicar la carga de <strong>creatina</strong> eleva la <strong>fosfocreatina</strong> en disciplinas de <strong>sprints</strong>."
                 },
                 {
                     type: 'text',
-                    badge: 'Patrones de Trabajo',
-                    title: 'Creatina en Deportes Intermitentes',
-                    instruction: 'Justifica el uso de creatina en deportes como el fútbol o el baloncesto basándote en su mecanismo.',
-                    tutor: 'Estos deportes requieren repetir esfuerzos máximos con descansos breves.',
-                    explanation: 'Es útil en deportes con esfuerzos explosivos de corta duración y periodos de recuperación breves.',
+                    badge: "Neutralización de acidosis",
+                    title: "Suplementación con bicarbonato en atleta de 800 metros",
+                    instruction: "Precisa la ingesta de 0,3 g/kg de bicarbonato sódico entre 60 y 90 minutos antes de una carrera anaeróbica.",
+                    tutor: "Abarca la facilitación de la salida de protones del músculo en esfuerzos intensos de 1 a 3 minutos.",
+                    explanation: "Administrando <strong>bicarbonato</strong> se frena la <strong>acidosis</strong> amortiguando el impacto del <strong>lactato</strong>.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['explosiv', 'cort', 'recuperac', 'es', 'util', 'deport', 'esfuerz', 'durac', 'period', 'brev'];
+                        const roots = ["bicarb", "acidos", "lactat", "admini", "frena", "amorti", "impact", "precis", "ingest", "sodico"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'checklist',
-                    badge: 'Fatiga Muscular',
-                    title: 'Protocolos de Cafeína en Resistencia',
-                    instruction: 'Un corredor nota fatiga hacia el final de un esfuerzo de 90 minutos. ¿Qué pautas de cafeína se recomiendan?',
+                    badge: "Abordaje de ferropenia",
+                    title: "Plan para deportista femenina con ferritina menor a 20 ng/ml",
+                    instruction: "Puntualiza las tres medidas del plan de reposición de hierro en una atleta con depósitos disminuidos.",
                     items: [
-                        { text: '1-3 mg por kg de peso', correct: true },
-                        { text: 'Administrar al final del esfuerzo', correct: true },
-                        { text: 'Ingesta durante el ejercicio', correct: true },
-                        { text: 'Dosis única de 500 mg', correct: false }
+                        { text: "Administración oral de sales de hierro en ayunas para maximizar la absorción intestinal", correct: true },
+                        { text: "Acompañamiento de la toma con 500 mg de vitamina C para favorecer la fijación del metal", correct: true },
+                        { text: "Revisión y ajuste de la dieta aumentando el consumo de carnes rojas y fuentes hémicas", correct: true },
+                        { text: "Inyección parenteral masiva de hierro sin control médico previo", correct: false }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Dosis pequeñas pueden ser beneficiosas si se administran de forma estratégica.',
-                    explanation: 'Dosis de 1-3 mg por kg antes o durante el esfuerzo disminuyen la fatiga muscular en ejercicios prolongados.'
+                    tutor: "Agrupa la toma en ayunas, la vitamina C de apoyo y la corrección dietaria.",
+                    explanation: "Ingerir <strong>hierro</strong> en <strong>ayunas</strong> con <strong>vitamina C</strong> y corregir la dieta revierte la ferropenia."
                 },
                 {
                     type: 'text',
-                    badge: 'Tratamiento de Deficiencias',
-                    title: 'Manejo de la Ferropenia',
-                    instruction: 'Un deportista presenta valores bajos de ferritina. ¿Cómo debe ser el abordaje s?',
-                    tutor: 'El suplemento de hierro no es la única solución al problema.',
-                    explanation: 'Los suplementos de hierro deben formar parte de un programa que incluya cambios en los hábitos nutricionales y tratamiento médico.',
+                    badge: "Recuperación inmunológica",
+                    title: "Indicación de probióticos tras tratamiento antibiótico",
+                    instruction: "Dictamina el uso de suplementos de 10^9 a 10^10 UFC en un atleta que completó antibioticoterapia.",
+                    tutor: "Contempla la recolonización de la flora intestinal deteriorada para restaurar la función inmune.",
+                    explanation: "Indicar <strong>probióticos</strong> tras un <strong>antibiótico</strong> restablece la adhesión a <strong>enterocitos</strong>.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['nutricional', 'habit', 'tratamient', 'suplement', 'hierr', 'deb', 'formar', 'part', 'program', 'medic'];
+                        const roots = ["probio", "antibi", "entero", "indica", "tras", "restab", "adhesi", "dictam", "suplem", "atleta"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'traffic',
-                    badge: 'Salud Inmune',
-                    title: 'Incorporación de Probióticos',
-                    instruction: 'Ante un deportista fatigado, evalúa el método correcto para introducir probióticos en su dieta.',
+                    badge: "Consulta por peso",
+                    title: "Abordaje de alumno de gimnasio que pide quemadores",
+                    instruction: "Marca afirmaciones correctas",
                     items: [
-                        { text: 'Deben introducirse gradualmente en la dieta.', color: 'green' },
-                        { text: 'Se alcanza el nivel recomendado en un periodo de 2 a 3 semanas.', color: 'green' },
-                        { text: 'La dosis máxima debe tomarse desde el primer día de uso.', color: 'red' },
-                        { text: 'Los suplementos en comprimidos secos duran solo 4 semanas.', color: 'red' }
+                        { text: "Rechazar el uso de quemadores de grasa y prescribir un déficit calórico estructurado es lo correcto", color: "green" },
+                        { text: "Los quemadores de grasa comerciales son indispensables para reducir el tejido adiposo", color: "red" },
+                        { text: "Advertir al cliente sobre los riesgos cardiovasculares y hepáticos de los suplementos termogénicos", color: "green" },
+                        { text: "Ingerir té verde en cápsulas sustituye la necesidad de hacer ejercicio y dieta", color: "red" }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'El sistema digestivo necesita tiempo para adaptarse a la nueva carga bacteriana.',
-                    explanation: 'Los probióticos se introducen gradualmente durante 2 a 3 semanas para asegurar su eficacia y tolerancia.'
+                    tutor: "Considera la importancia de la educación nutricional basada en déficit calórico y ejercicio.",
+                    explanation: "Priorizar el <strong>déficit</strong> calórico frente a <strong>quemadores</strong> protege la salud del <strong>alumno</strong>."
                 },
                 {
                     type: 'text',
-                    badge: 'Exigencias del Entrenamiento',
-                    title: 'Glutamina y Catabolismo',
-                    instruction: '¿En qué momentos de la temporada es más relevante el uso de suplementos de glutamina?',
-                    tutor: 'Considera periodos con gran destrucción muscular o inicios de ciclo.',
-                    explanation: 'Se recomienda en entrenamientos con altas exigencias catabólicas o en los primeros momentos de la temporada deportiva.',
+                    badge: "Riesgo en deportista vegetariano",
+                    title: "Prevención de deficiencia de hierro en atleta vegano",
+                    instruction: "Prioriza el monitoreo periódico de ferritina e integración de potenciadores de absorción vegetal.",
+                    tutor: "Evalúa la separación de té/café de las comidas principales y la adición de cítricos a las legumbres.",
+                    explanation: "Monitorear la <strong>ferritina</strong> en el atleta <strong>vegetariano</strong> optimiza la <strong>absorción</strong> no hémica.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['exigenci', 'catabolic', 'temporad', 'se', 'recomiend', 'entrenamient', 'alt', 'primer', 'moment', 'deportiv'];
+                        const roots = ["vegeta", "ferrit", "absorc", "monito", "atleta", "optimi", "hemica", "priori", "period", "integr"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'checklist',
-                    badge: 'Efectos Adversos',
-                    title: 'Esteroides en Hombres',
-                    instruction: 'Identifica los efectos secundarios específicos que sufren los hombres por el uso de agentes anabolizantes.',
+                    badge: "Previsión en atletas femeninas",
+                    title: "Atención a la tríada del deportista y calcio",
+                    instruction: "Determina los tres componentes de control en una atleta joven con amenorrea u oligomenorrea.",
                     items: [
-                        { text: 'Ginecomastia', correct: true },
-                        { text: 'Calvicie', correct: true },
-                        { text: 'Impotencia', correct: true },
-                        { text: 'Voz más grave', correct: false }
+                        { text: "Evaluación simultánea del balance hormonal de estrógenos y la ingesta de calcio", correct: true },
+                        { text: "Garantizar un aporte hídrico y calórico adecuado para revertir el déficit energético", correct: true },
+                        { text: "Elevar la ingesta diaria de calcio a 1500 mg/día bajo supervisión profesional", correct: true },
+                        { text: "Forzar entrenamientos de ultraresistencia sin ajustar la disponibilidad de energía", correct: false }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Algunos efectos son compartidos, pero otros afectan directamente al sistema reproductor masculino.',
-                    explanation: 'El uso de esteroides provoca ginecomastia, calvicie e impotencia, además de reducir la producción de esperma.'
+                    tutor: "Busca el control de estrógenos, la disponibilidad energética y el aporte de 1500 mg de calcio.",
+                    explanation: "Evaluar <strong>estrógenos</strong>, aportar <strong>energía</strong> y elevar el <strong>calcio</strong> protege la salud ósea."
                 },
                 {
                     type: 'text',
-                    badge: 'Agentes Enmascarantes',
-                    title: 'Uso Terapéutico de Diuréticos',
-                    instruction: 'Menciona para qué enfermedades están indicados originalmente los diuréticos antes de ser usados en el deporte.',
-                    tutor: 'Se utilizan para manejar el exceso de líquidos en pacientes con fallas en órganos vitales.',
-                    explanation: 'Su uso terapéutico principal es el tratamiento de hipertensión, cardiopatías congestivas y enfermedades hepáticas.',
+                    badge: "Aclimatación y antioxidantes",
+                    title: "Uso puntual de fitonutrientes en concentración en altura",
+                    instruction: "Establece la aplicación aguda de multiantioxidantes sinérgicos al iniciar entrenamientos en altitud.",
+                    tutor: "Explica cómo mitigar el pico de estrés oxidativo severo sin caer en la suplementación crónica.",
+                    explanation: "Durante la <strong>aclimatación</strong> en <strong>altitud</strong> emplear <strong>multiantioxidantes</strong> puntuales evita el daño.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['hipertens', 'cardiopati', 'hepatic', 'us', 'terapeutico', 'principal', 'es', 'tratamient', 'congestiv', 'enfermedad'];
+                        const roots = ["aclima", "altitu", "multia", "durant", "emplea", "puntua", "evita", "dano", "establ", "aplica"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'traffic',
-                    badge: 'Estimulantes del SNC',
-                    title: 'Riesgos de Sustancias Narcóticas',
-                    instruction: 'Evalúa los riesgos del uso de narcóticos para el tratamiento del dolor en deportistas.',
+                    badge: "Control en deportes por peso",
+                    title: "Ganancia hídrica por creatina en categoría por peso",
+                    instruction: "Marca afirmaciones correctas",
                     items: [
-                        { text: 'Existe un alto riesgo de dependencia y adicción.', color: 'green' },
-                        { text: 'Pueden provocar depresión respiratoria y muerte.', color: 'green' },
-                        { text: 'Aumentan significativamente el ritmo cardiaco.', color: 'red' },
-                        { text: 'Mejoran la capacidad de concentración en la competencia.', color: 'red' }
+                        { text: "El aumento de 600-1000 g por retención hídrica en carga rápida de creatina afecta el pesaje", color: "green" },
+                        { text: "La retención de agua por creatina es grasa localizada que invalida la masa magra", color: "red" },
+                        { text: "En deportes con categorías estrictas de peso debe evaluarse el momento de iniciar la carga", color: "green" },
+                        { text: "Tomar creatina el día antes del pesaje oficial garantiza dar el peso sin problemas", color: "red" }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Estas sustancias actúan sobre la percepción del dolor pero comprometen funciones vitales.',
-                    explanation: 'Los narcóticos conllevan riesgo de adicción, náuseas, depresión respiratoria e incluso la muerte.'
+                    tutor: "Considera la relación potencia/peso y el impacto de la retención hídrica aguda en la báscula.",
+                    explanation: "Prever el aumento de <strong>peso</strong> por la <strong>creatina</strong> evita fallas en la <strong>categoría</strong>."
                 }
             ],
             practica: [
                 {
                     type: 'checklist',
-                    badge: 'Protocolo Estándar',
-                    title: 'Dosis de Vitaminas Antioxidantes',
-                    instruction: 'Selecciona las dosis recomendadas en el protocolo más extendido de suplementación antioxidante.',
+                    badge: "Protocolo de creatina",
+                    title: "Ejecución de la fase de carga rápida y mantenimiento",
+                    instruction: "Coordina los tres pasos operativos para administrar la creatina monohidratada en carga aguda.",
                     items: [
-                        { text: 'Vitamina C 500 mg', correct: true },
-                        { text: 'Vitamina E 500 UI', correct: true },
-                        { text: 'Vitamina A 1000 UI', correct: false },
-                        { text: 'Coenzima Q10', correct: false }
+                        { text: "Dosificar 20 gramos diarios divididos en 4 tomas de 5 gramos durante 5 días consecutivos", correct: true },
+                        { text: "Acompañar cada toma con 50 a 100 gramos de carbohidratos para estimular la insulina", correct: true },
+                        { text: "Continuar con una dosis de mantenimiento de 3 gramos diarios en una sola toma", correct: true },
+                        { text: "Ingerir 100 gramos de creatina pura de un solo trago antes de acostarse", correct: false }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Descarta la administración de coenzima Q10 por su nula absorción oral.',
-                    explanation: 'El protocolo estándar consiste en una dosis diaria de 500 mg de vitamina C y 500 UI de vitamina E.'
+                    tutor: "Selecciona los 20 g/día por 5 días, los carbohidratos de transporte y el mantenimiento de 3 g.",
+                    explanation: "Dosificar <strong>20</strong> g/día, sumar <strong>carbohidratos</strong> y mantener <strong>3</strong> g satura el músculo."
                 },
                 {
                     type: 'text',
-                    badge: 'Capacidad Búfer',
-                    title: 'Carga Aguda de Bicarbonato',
-                    instruction: 'Describe la dosis y el tiempo de administración recomendado para la carga aguda de bicarbonato sódico.',
-                    tutor: 'La ingesta debe realizarse un tiempo antes de iniciar el esfuerzo físico.',
-                    explanation: 'Consiste en suministrar 0,3grs por kilogramo de peso por vía oral entre 60 y 90 minutos antes del esfuerzo.',
+                    badge: "Técnica de bicarbonato",
+                    title: "Procedimiento de ingesta aguda pre-esfuerzo",
+                    instruction: "Instruye la administración de 0,3 g por kg de peso corporal diluidos en abundante agua 60-90 min antes.",
+                    tutor: "Detalla la ingesta gradual para minimizar el riesgo de malestar estomacal o diarrea osmótica.",
+                    explanation: "Administrar <strong>bicarbonato</strong> con polvos <strong>diluidos</strong> en suficiente <strong>agua</strong> previene la emesis.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['0,3', 'kilogram', 'oral', 'consist', 'suministrar', 'pes', 'vi', 'entr', '60', 'minut'];
+                        const roots = ["bicarb", "diluid", "agua", "admini", "polvos", "sufici", "previe", "emesis", "instru", "peso"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'blanks',
                     anyOrder: false,
-                    badge: 'Producción del Cuerpo',
-                    title: 'Origen de la Creatina',
-                    instruction: 'Completar los órganos responsables de la producción interna de creatina.<br><br>El 50 por ciento de la creatina proviene de la síntesis endógena en el ___, el páncreas y los ___.',
-                    blanks: ['hígado', 'riñones'],
-                    tutor: 'El resto de la creatina debe ser aportado a través de carnes y pescados en la dieta.',
-                    explanation: 'La creatina se sintetiza en el hígado, páncreas y riñones a partir de arginina, glicina y metionina.'
+                    badge: "Administración de hierro",
+                    title: "Protocolo de absorción óptima",
+                    instruction: "Completar la frase<br><br>Los suplementos de hierro se ingieren en ______, acompañados por 500 mg de vitamina _____ para favorecer la absorción y evitar la interacción con fitatos de los _________.",
+                    blanks: ["ayunas", "C", "alimentos"],
+                    tutor: "Recuerda el estado estomacal sin comida, la vitamina hidrosoluble y la interferencia nutricional.",
+                    explanation: "Tomar hierro en <strong>ayunas</strong> con vitamina <strong>C</strong> evita bloqueos por <strong>alimentos</strong>."
                 },
                 {
                     type: 'traffic',
-                    badge: 'Marca Deportiva',
-                    title: 'Dosificación de Cafeína',
-                    instruction: 'Evalúa las dosis de cafeína para obtener mejoras significativas en el rendimiento.',
+                    badge: "Pauta de cafeína",
+                    title: "Dosificación monodosis pre-competitiva",
+                    instruction: "Marca afirmaciones correctas",
                     items: [
-                        { text: 'El rango óptimo es entre 3 y 6 miligramos por kilo de peso.', color: 'green' },
-                        { text: 'Dosis superiores a 6 miligramos por kilo ofrecen mejores resultados.', color: 'red' },
-                        { text: 'Las dosis mayores pueden resultar perjudiciales para la marca.', color: 'green' },
-                        { text: 'La cafeína solo es eficaz si se administra por vía intravenosa.', color: 'red' }
+                        { text: "Ingerir entre 3 y 6 mg/kg de cafeína 60 minutos antes de competir mejora el rendimiento", color: "green" },
+                        { text: "Superar los 9 mg/kg de cafeína multiplica las marcas sin generar efectos secundarios", color: "red" },
+                        { text: "Utilizar la dosis mínima eficaz evita taquicardias y temblores que alteren la técnica", color: "green" },
+                        { text: "La cafeína está prohibida en todo momento por el Código Mundial Antidopaje vigente", color: "red" }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Superar la dosis recomendada no garantiza más beneficios y aumenta los efectos indeseables.',
-                    explanation: 'Las mejoras en la marca se observan con dosis de 3 a 6 miligramos por kilo de peso corporal.'
+                    tutor: "Repasa los rangos seguros de cafeína (3-6 mg/kg) e inconvenientes de sobredosis.",
+                    explanation: "Administrar la dosis de <strong>3-6</strong> mg/kg evita <strong>taquicardias</strong> y mejora la <strong>marca</strong>."
                 },
                 {
                     type: 'text',
-                    badge: 'Mejora de Absorción',
-                    title: 'Administración de Hierro',
-                    instruction: 'Detalla las dos condiciones que favorecen una absorción superior de los suplementos de hierro.',
-                    tutor: 'Ingerirlo con el estómago vacío y acompañado de un nutriente cítrico ayuda al proceso.',
-                    explanation: 'La absorción es superior si se realiza en ayunas y se apoya con 500 mg de vitamina C.',
+                    badge: "Esquema de probióticos",
+                    title: "Protocolo de introducción gradual en la dieta",
+                    instruction: "Prescribe el escalonamiento de cultivos lácticos a lo largo de dos a tres semanas consecutivas.",
+                    tutor: "Abarca el incremento paulatino hasta alcanzar las 10^9 a 10^10 UFC para evitar meteorismo inicial.",
+                    explanation: "El <strong>escalonamiento</strong> de los <strong>cultivos</strong> en dos <strong>semanas</strong> adapta el tracto digestivo.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['ayun', 'vitamin', 'superior', 'absorc', 'es', 'si', 'se', 'realiz', 'apoy', '500'];
+                        const roots = ["escalo", "cultiv", "semana", "adapta", "tracto", "digest", "prescr", "lactic", "largo", "tres"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'checklist',
-                    badge: 'Suplemento de Glutamina',
-                    title: 'Técnica de Ingesta',
-                    instruction: 'Selecciona las pautas correctas para la administración de glutamina pura.',
+                    badge: "Registro de suplementos",
+                    title: "Confección de la ficha de control del deportista",
+                    instruction: "Compila los tres datos obligatorios que deben asentarse en el historial de suplementación del atleta.",
                     items: [
-                        { text: 'Dosis de 0,1-0,3 g por kg al día', correct: true },
-                        { text: 'Ingerir en ayunas', correct: true },
-                        { text: 'Ingerir pura', correct: true },
-                        { text: 'Mezclar con otros aminoácidos', correct: false }
+                        { text: "Nombre comercial exacto", correct: true },
+                        { text: "lote y certificado de análisis libre de sustancias prohibidas", correct: true },
+                        { text: "Dosis diaria prescrita", correct: true },
+                        { text: "protocolo de toma y fecha de inicio/finalización de la carga", correct: true },
+                        { text: "Justificación clínica o rendimiento que fundamenta la indicación del producto", correct: true },
+                        { text: "Registro de recetas caseras sin control de calidad ni registro sanitario", correct: false }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Se debe evitar el antagonismo competitivo con otras sustancias para su transporte.',
-                    explanation: 'Se recomienda ingerir glutamina pura y en ayunas para optimizar su transporte y evitar competencia con otros aminoácidos.'
+                    tutor: "Busca la certificación del lote, el protocolo/dosis y la fundamentación de la indicación.",
+                    explanation: "Verificar el <strong>lote</strong>, registrar la <strong>dosis</strong> y fundamentar la <strong>indicación</strong> ordena el registro."
                 },
                 {
                     type: 'text',
-                    badge: 'Uso de L-Carnitina',
-                    title: 'Protocolo de Administración',
-                    instruction: 'Menciona la dosis común y el momento de ingesta para obtener un potencial efecto en ejercicios aeróbicos.',
-                    tutor: 'Debe tomarse una hora antes de iniciar el trabajo de resistencia.',
-                    explanation: 'La dosis utilizada es de entre 750 y 1000 mgrs de L-carnitina tomados 60 minutos antes del esfuerzo aeróbico.',
+                    badge: "Prevención antidopaje",
+                    title: "Protocolo ante la citación para control de orina",
+                    instruction: "Guía la conducta del deportista desde la notificación oficial hasta la entrega de la muestra en la estación.",
+                    tutor: "Ordena la presentación inmediata ante el escolta y el seguimiento de los estándares de densidad hídrica.",
+                    explanation: "Tras la <strong>notificación</strong> acudir a la <strong>estación</strong> y entregar la <strong>muestra</strong> garantiza el control.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['750', '1000', '60', 'minut', 'aerobic', 'dos', 'utiliz', 'carnitin', 'tomad', 'esfuerz'];
+                        const roots = ["notifi", "estaci", "muestr", "tras", "acudir", "entreg", "garant", "contro", "guia", "conduc"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'traffic',
-                    badge: 'Freno al Catabolismo',
-                    title: 'Momentos de Ingesta de Glutamina',
-                    instruction: 'Marca los momentos recomendados para la ingesta de glutamina según el entrenamiento.',
+                    badge: "Control de bicarbonato crónico",
+                    title: "Protocolo de 5 días pre-competición",
+                    instruction: "Marca afirmaciones correctas",
                     items: [
-                        { text: 'Más de una hora antes del entrenamiento.', color: 'green' },
-                        { text: 'Durante el desarrollo del ejercicio.', color: 'green' },
-                        { text: 'Inmediatamente después de terminar el entrenamiento.', color: 'green' },
-                        { text: 'Exclusivamente antes de dormir con una comida pesada.', color: 'red' }
+                        { text: "Administrar 0,5 g/kg/día de bicarbonato repartido en 4 tomas durante 5 días incrementa el tampón", color: "green" },
+                        { text: "La capacidad tampón generada por la carga crónica desaparece a los 10 minutos de la última toma", color: "red" },
+                        { text: "El efecto tampón muscular elevado mediante la carga crónica persiste al menos 24 horas", color: "green" },
+                        { text: "Se debe obligar al atleta a tomar la dosis completa de 0,5 g/kg de una sola vez en ayunas", color: "red" }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'La distribución de la dosis busca frenar la destrucción de proteínas musculares.',
-                    explanation: 'Se ingiere antes, durante o después del ejercicio para frenar el catabolismo y contribuir al anabolismo muscular.'
+                    tutor: "Considera la distribución de la dosis diaria en 4 tomas para evitar la diarrea por sobrecarga.",
+                    explanation: "Fraccionar los <strong>0,5</strong> g/kg en <strong>tomas</strong> mantiene el efecto <strong>tampón</strong> por 24 horas."
                 },
                 {
                     type: 'text',
-                    badge: 'Conservación de Productos',
-                    title: 'Validez de los Probióticos',
-                    instruction: 'Indica el tiempo de validez y la temperatura de almacenamiento para productos lácteos con probióticos.',
-                    tutor: 'Estos microorganismos vivos son muy sensibles al paso del tiempo y al calor.',
-                    explanation: 'Tienen un periodo de validez de 3 a 6 semanas si se mantienen refrigerados a 4 grados centígrados.',
+                    badge: "Seguimiento analítico",
+                    title: "Monitoreo de ferritina y función renal",
+                    instruction: "Desglosa la pauta para programar analíticas sanguíneas periódicas antes y después de ciclos de suplementación.",
+                    tutor: "Enseña a revisar los niveles de ferritina sérica, hemoglobina, urea y creatinina en sangre.",
+                    explanation: "Solicitar <strong>analíticas</strong> periódicas de <strong>ferritina</strong> asegura un <strong>monitoreo</strong> clínico riguroso.",
                     validation: (raw) => {
                         const v = normalizar(raw);
-                        const roots = ['3-6', 'seman', '4', 'grad', 'validez', 'tienen', 'period', 'si', 'se', 'mantienen'];
+                        const roots = ["analit", "ferrit", "monito", "solici", "period", "asegur", "clinic", "riguro", "desglo", "pauta"];
                         return roots.filter(r => v.includes(r)).length >= 2;
                     }
                 },
                 {
                     type: 'checklist',
-                    badge: 'Vías de Administración',
-                    title: 'Peligros de la Vía Intravenosa',
-                    instruction: 'Identifica las consecuencias de administrar suplementos o productos por vía IV sin supervisión médica.',
+                    badge: "Cierre del protocolo",
+                    title: "Evaluación final y alta de la pauta ergogénica",
+                    instruction: "Reúne las tres acciones finales para consolidar el programa de ayudas ergogénicas en el mesociclo.",
                     items: [
-                        { text: 'Daño al sistema nervioso', correct: true },
-                        { text: 'Efectos nocivos en el corazón', correct: true },
-                        { text: 'Muerte', correct: true },
-                        { text: 'Mejora inmediata de la visión', correct: false }
+                        { text: "Registrar la respuesta subjetiva y objetiva del deportista sobre el rendimiento y tolerancia", correct: true },
+                        { text: "Ajustar o suspender las dosis al finalizar la etapa competitiva o periodo de carga", correct: true },
+                        { text: "Programar la fecha de descanso o lavado (washout) para evitar saturación de receptores", correct: true },
+                        { text: "Continuar indefinidamente con megadosis de todas las sustancias sin fecha de cierre", correct: false }
                     ].sort(() => Math.random() - 0.5),
-                    tutor: 'Esta vía de utilización es determinante y conlleva riesgos extremos para la vida.',
-                    explanation: 'Los productos por vía IV pueden provocar daños graves en el sistema nervioso, el corazón e incluso la muerte.'
+                    tutor: "Agrupa el registro de respuesta/tolerancia, el ajuste/suspensión post-competición y el lavado.",
+                    explanation: "Evaluar la <strong>tolerancia</strong>, <strong>ajustar</strong> dosis y fijar el <strong>lavado</strong> concluye el protocolo."
                 }
             ]
         };
 
-        let currentModule = '';
+let currentModule = '';
         let currentIndex = 0;
         let attemptCount = 0;
         let lastAudioModule = null;
